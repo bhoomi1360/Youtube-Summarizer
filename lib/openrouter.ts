@@ -1,13 +1,16 @@
 import OpenAI from 'openai';
 
-const client = new OpenAI({
-  baseURL: 'https://openrouter.ai/api/v1',
-  apiKey: process.env.OPENROUTER_API_KEY,
-  defaultHeaders: {
-    'HTTP-Referer': 'https://youtube-summarizer.app',
-    'X-Title': 'YouTube Summarizer',
-  },
-});
+function getClient() {
+  const apiKey = process.env.OPENROUTER_API_KEY || '';
+  return new OpenAI({
+    baseURL: 'https://openrouter.ai/api/v1',
+    apiKey: apiKey || 'dummy_key',
+    defaultHeaders: {
+      'HTTP-Referer': 'https://youtube-summarizer.app',
+      'X-Title': 'YouTube Summarizer',
+    },
+  });
+}
 
 export interface SummarySection {
   heading: string;
@@ -52,6 +55,7 @@ async function callModel(
   maxTokens: number,
   prompt: string
 ): Promise<string | null> {
+  const client = getClient();
   const response = await client.chat.completions.create({
     model: modelId,
     messages: [{ role: 'user', content: prompt }],

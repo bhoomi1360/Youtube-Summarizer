@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { YoutubeTranscript } from 'youtube-transcript';
 
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
 // Helper to extract YouTube video ID
 function extractVideoId(url: string): string | null {
   const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;

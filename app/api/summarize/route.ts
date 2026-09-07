@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { summarizeTranscript } from '../../../lib/openrouter';
 
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
 export async function POST(req: NextRequest) {
   try {
     const { segmentTexts, videoTitle } = await req.json();

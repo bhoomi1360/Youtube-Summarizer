@@ -1,7 +1,11 @@
 {
   "name": "youtube-summarizer",
   "version": "1.0.0",
+  "private": true,
   "description": "AI-powered YouTube video summarizer using Next.js and OpenRouter",
+  "engines": {
+    "node": ">=18.17.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
